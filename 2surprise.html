@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise Awaits...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern Reset & Center Layout Grid */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1c0b2b 0%, #07030d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+        }
+
+        /* Fully Responsive Content Wrapper */
+        .stage-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        /* Animated Cute Avatar Container */
+        .character-wrapper {
+            width: 150px; /* Base size for desktop/tablets */
+            height: auto;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        /* NEW: The Actual Character Image (Replacement for SVG) */
+        .character-image {
+            width: 100%;
+            height: auto;
+            display: block; /* Removes baseline padding */
+            object-fit: contain; /* Ensures image aspect ratio is preserved */
+        }
+
+        /* Main Heading Cursive Style (Pink/Purple Neon Glow) */
+        .headline-text {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: #d946ef;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.8),
+                         0 0 25px rgba(217, 70, 239, 0.4);
+        }
+
+        /* Age Highlight Line */
+        .sub-headline-text {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            color: #d946ef;
+            margin: 0 0 20px 0;
+            line-height: 1.1;
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.8),
+                         0 0 25px rgba(217, 70, 239, 0.4);
+        }
+
+        /* Caption Text Style */
+        .caption-text {
+            font-family: 'Poppins', sans-serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: #ffffff;
+            opacity: 0.9;
+            margin: 0 0 45px 0;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Premium Pulsing Gradient Button Layout */
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 36px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ec4899 0%, #d946ef 100%);
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5), 
+                        0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: buttonPulse 2s infinite;
+        }
+
+        /* Interactive Hover Transitions */
+        .action-button:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.8), 
+                        0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Mobile Responsive Viewport Scaling Rules */
+        @media (max-width: 480px) {
+            .character-wrapper {
+                width: 130px; /* Smaller size for mobile devices */
+                margin-bottom: 20px;
+            }
+            .headline-text {
+                font-size: 2.4rem;
+            }
+            .sub-headline-text {
+                font-size: 2.2rem;
+            }
+            .caption-text {
+                font-size: 0.95rem;
+                margin-bottom: 35px;
+            }
+            .action-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Animation Timelines */
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.8); }
+            100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stage-container">
+        <div class="character-wrapper">
+            <img src="character.png" alt="Happy Birthday Cartoon" class="character-image">
+        </div>
+
+        <h1 class="headline-text">A Cutiepie was born today</h1>
+        <h2 class="sub-headline-text">21 years ago!</h2>
+        <p class="caption-text">Yes, it's YOU! A little surprise awaits...</p>
+
+        <a href="3cake.html" class="action-button">
+
+            <span>🎁</span> Start the surprise
+        </a>
+    </div>
+
+</body>
+</html>

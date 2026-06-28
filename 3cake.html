@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make A Wish!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern Reset & Center Layout Grid */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1c0b2b 0%, #07030d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Fully Responsive Content Wrapper */
+        .stage-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Decorative Party Banners (Top Hanging) */
+        .party-banners {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            display: none; /* Appears when candle is lit */
+            z-index: 5;
+        }
+
+        /* Dynamic Birthday Text Overlay */
+        .birthday-message {
+            font-family: 'Caveat', cursive;
+            font-size: 3.2rem;
+            color: #d946ef;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.8),
+                         0 0 25px rgba(217, 70, 239, 0.4);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.8s ease;
+        }
+        
+        .birthday-message.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cake Display Area Matrix with Pro Animations */
+        .cake-wrapper {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Combined smooth slide-up entry and continuous floating animation */
+            animation: cakeEntry 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, 
+                      cakeFloat 4s ease-in-out infinite 1.2s;
+        }
+
+        /* NEW: High-Quality Professional PNG Cake Layer */
+        .cake-png-asset {
+            width: 100%;
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+        }
+
+        /* Candle Flame Positioning Asset over the PNG */
+        .flame-overlay {
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(circle at bottom, #ffea00, #ff6a00);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            /* Adjust top percentage to precisely align right over your PNG's wick */
+            top: 12%; 
+            left: calc(50% - 8px);
+            box-shadow: 0 0 15px #ff6a00, 0 0 30px #ffea00;
+            animation: flicker 0.6s ease-in-out infinite alternate;
+            display: none; /* Triggers via interaction sequence */
+            z-index: 12;
+        }
+
+        /* Premium Interactive Button Architecture */
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 38px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ec4899 0%, #d946ef 100%);
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 
+                        0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            animation: buttonPulse 2s infinite;
+        }
+
+        .action-button:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.7);
+        }
+
+        /* Confetti Elements Layer */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 14px;
+            opacity: 0.85;
+            z-index: 1;
+            top: -20px;
+            animation: fall linear forwards;
+        }
+
+        /* Mobile Breakpoints adaptation matrix */
+        @media (max-width: 480px) {
+            .birthday-message {
+                font-size: 2.5rem;
+            }
+            .cake-wrapper {
+                width: 180px;
+                height: 180px;
+            }
+            .action-button {
+                padding: 12px 32px;
+                font-size: 1rem;
+            }
+        }
+
+        /* System Animation Frames */
+        @keyframes cakeEntry {
+            0% { opacity: 0; transform: translateY(60px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes cakeFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.15) rotate(1deg); }
+        }
+
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.7); }
+            100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); top: -20px; }
+            100% { transform: translateY(105vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="party-banners" id="banners-asset" viewBox="0 0 400 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 10 Q 100 40 200 10 Q 300 40 400 10" stroke="#f472b6" stroke-width="3" fill="none"/>
+        <polygon points="30,17 50,19 40,42" fill="#3b82f6"/>
+        <polygon points="90,22 110,23 100,45" fill="#eab308"/>
+        <polygon points="150,22 170,20 160,44" fill="#22c55e"/>
+        <polygon points="230,20 250,22 240,44" fill="#a855f7"/>
+        <polygon points="290,23 310,22 300,45" fill="#ec4899"/>
+        <polygon points="350,19 370,17 360,42" fill="#06b6d4"/>
+    </svg>
+
+    <div class="stage-container">
+        <h1 class="birthday-message" id="wish-headline">Happy Birthday, Cutiepie!</h1>
+
+        <div class="cake-wrapper">
+            <div class="flame-overlay" id="candle-flame"></div>
+            
+            <img src="cake.png" alt="Birthday Cake" class="cake-png-asset">
+        </div>
+
+        <button class="action-button" id="interactive-trigger-btn" onclick="triggerCelebrationSequence()">
+            <span id="btn-icon">✨</span> <span id="btn-text">Light the Candle</span>
+        </button>
+    </div>
+
+    <audio id="celebration-audio" src="birthday-song.mp3" loop></audio>
+
+    <script>
+        let stepPhase = 0; 
+
+        function triggerCelebrationSequence() {
+            const flame = document.getElementById('candle-flame');
+            const banners = document.getElementById('banners-asset');
+            const headline = document.getElementById('wish-headline');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const audioTrack = document.getElementById('celebration-audio');
+
+            if (stepPhase === 0) {
+                flame.style.display = 'block';
+                banners.style.display = 'block';
+                headline.classList.add('reveal');
+                
+                audioTrack.play().catch(err => console.log("Audio playback initiated safely:", err));
+                startConfettiGenerator();
+
+                btnText.innerText = "Pop the Balloons";
+                btnIcon.innerText = "🎈";
+                stepPhase = 1;
+            } else {
+                window.location.href = "4balloon.html"; 
+            }
+        }
+
+        function startConfettiGenerator() {
+            const paletteColors = ['#d946ef', '#3b82f6', '#22c55e', '#eab308', '#06b6d4', '#ff7beb'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'confetti';
+                particle.style.backgroundColor = paletteColors[Math.floor(Math.random() * paletteColors.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+                
+                const sizeWidth = Math.random() * 6 + 6;
+                particle.style.width = sizeWidth + 'px';
+                particle.style.height = (sizeWidth * 1.5) + 'px';
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 5000);
+            }, 80);
+        }
+    </script>
+</body>
+</html>

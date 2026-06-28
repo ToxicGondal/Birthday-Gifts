@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message - Interactive 3D Book</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #12011a 0%, #050008 100%);
+            --btn-gradient: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            max-height: 850px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 20px;
+            z-index: 2;
+        }
+
+        /* ---- Professional Premium Bunting Garland ---- */
+        .garland-container {
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .garland-string {
+            fill: none;
+            stroke: rgba(255,255,255,0.2);
+            stroke-width: 1.5;
+        }
+
+        .flag {
+            filter: drop-shadow(0px 3px 4px rgba(0,0,0,0.4));
+        }
+
+        /* ---- Title ---- */
+        .title {
+            color: #ff9ff3;
+            font-size: 32px;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 15px rgba(255, 159, 243, 0.6);
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* ---- 3D Book Container ---- */
+        .book-container {
+            position: relative;
+            width: 300px;
+            height: 420px;
+            perspective: 1500px;
+            margin: auto 0;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .book-container.opened {
+            transform: translateX(25px);
+        }
+
+        .book {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 0 16px 16px 0;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 5px 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* FIXED INSIDE BACK PAGE */
+        .back-page {
+            background: #ffffff;
+            color: #2d3436;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 4px solid #ff416c;
+            border-left: none;
+            box-shadow: inset 10px 0 20px rgba(0,0,0,0.15), 5px 10px 25px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        /* FLIPPING COVER PAGE */
+        .cover-page {
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .book-container.opened .cover-page {
+            transform: rotateY(-180deg);
+        }
+
+        .cover-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0 16px 16px 0;
+        }
+
+        /* FRONT COVER VIEW (Local Image Setup) */
+        .cover-front {
+            /* यहाँ आप अपनी लोकल इमेज का नाम बदल सकते हैं */
+            background-image: url('cover.jpg'); 
+            background-color: #2e0854;
+            background-size: cover;
+            background-position: center;
+            border: 5px solid #fff;
+            z-index: 2;
+        }
+
+        /* INNER FACE OF COVER */
+        .cover-back {
+            background: #f0f0f0;
+            transform: rotateY(180deg);
+            border-radius: 16px 0 0 16px;
+            border: 4px solid #ff416c;
+            border-right: none;
+            box-shadow: inset -10px 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Typography Inside Letter */
+        .message-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a148c;
+            font-weight: 500;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .signature {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff416c;
+            margin-top: 15px;
+        }
+
+        /* ---- Dynamic Next Button ---- */
+        .next-button {
+            background: var(--btn-gradient);
+            border: none;
+            color: #ffffff;
+            padding: 14px 60px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 35px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            
+            /* Initial Hidden Smooth State */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px);
+            pointer-events: none; /* शुरू में क्लिक नहीं हो सकता */
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease, box-shadow 0.2s ease;
+        }
+
+        /* Button Active State when book opens */
+        .next-button.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto; /* बुक खुलने पर क्लिक चालू होगा */
+        }
+
+        .next-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 65, 108, 0.6);
+        }
+
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="sparkle-canvas"></canvas>
+
+    <div class="page-container">
+        <div class="garland-container">
+            <svg viewBox="0 0 450 80" width="100%" height="100%" preserveAspectRatio="none">
+                <path d="M -10,10 Q 112,40 225,40 Q 337,40 460,10" class="garland-string" />
+                <polygon points="15,14 45,18 30,55" fill="#FF2A6D" class="flag" />
+                <polygon points="55,19 85,22 70,58" fill="#05D9E8" class="flag" />
+                <polygon points="95,23 125,25 110,61" fill="#01012B" class="flag" />
+                <polygon points="135,26 165,28 150,63" fill="#FCEE09" class="flag" />
+                <polygon points="175,29 205,30 190,64" fill="#FF2A6D" class="flag" />
+                <polygon points="215,30 245,30 230,65" fill="#05D9E8" class="flag" />
+                <polygon points="255,30 285,29 270,64" fill="#FCEE09" class="flag" />
+                <polygon points="295,28 325,26 310,63" fill="#01012B" class="flag" />
+                <polygon points="335,25 365,23 350,61" fill="#FF2A6D" class="flag" />
+                <polygon points="375,22 405,19 390,58" fill="#05D9E8" class="flag" />
+                <polygon points="415,18 445,14 430,55" fill="#FCEE09" class="flag" />
+            </svg>
+        </div>
+
+        <h1 class="title">A Special Message</h1>
+
+        <div class="book-container" id="bookContainer">
+            <div class="book">
+                
+                <div class="page back-page">
+                    <p class="message-text">Happy Birthday, Cutiepie!</p>
+                    <p class="message-text">You deserve all the happiness, love, and smiles in the world today and always.</p>
+                    <p class="message-text">You have this special way of making everything around you brighter, your smile, your kindness, and the way you make people feel truly cared for.</p>
+                    <p class="message-text">I hope your day is filled with laughter, surprises, and moments that make your heart happy.</p>
+                    <p class="signature">With Love ❤</p>
+                </div>
+
+                <div class="page cover-page">
+                    <div class="cover-face cover-front"></div>
+                    <div class="cover-face cover-back"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <button class="next-button" id="nextBtn" onclick="window.location.href='7boxx.html'">
+            Next ➔
+        </button>
+
+    </div>
+
+    <script>
+        const bookContainer = document.getElementById('bookContainer');
+        const nextBtn = document.getElementById('nextBtn');
+        const canvas = document.getElementById('sparkle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let sparkles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Book Open/Close Event with Smart Button Visibility
+        bookContainer.addEventListener('click', () => {
+            bookContainer.classList.toggle('opened');
+            
+            // अगर बुक खुली है तो बटन शो करें, नहीं तो छुपा दें
+            if (bookContainer.classList.contains('opened')) {
+                nextBtn.classList.add('show');
+            } else {
+                nextBtn.classList.remove('show');
+            }
+        });
+
+        // Background Sparkles Engine
+        class Sparkle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 50;
+                this.size = Math.random() * 3 + 2;
+                this.speedY = -(Math.random() * 1 + 0.5);
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.5;
+                this.fadeSpeed = Math.random() * 0.005 + 0.002;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity -= this.fadeSpeed;
+                
+                if (this.opacity <= 0 || this.y < -10) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + 10;
+                    this.opacity = Math.random() * 0.5 + 0.5;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#ff9ff3';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#ff9ff3';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 30; i++) {
+            sparkles.push(new Sparkle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sparkles.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
